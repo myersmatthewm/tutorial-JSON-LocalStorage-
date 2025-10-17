@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Untitled</title>
+</head>
+<body>
+    <h1>Tutorial Blog</h1>
+    <h3>Introduction</h3>
+    <p>Learning how different data can be stored in a website or web server is vital for anyone who is trying to create something they will use long term. There are many different ways that one could implement a storage system. One (if not expecting user input) could store the values simply within their HTML document. Another could store the data in tables such as Maria DB or MySQL and access them through PHPmyadmin and SQL queries. There are more forms of data storage and there is not a set answer that is perfect in every scenario. Despite the vast spectrum of storage available to the web developer, we will focus on storing items using JSON formatting and submitting the data to local storage. JSON is a type of syntax so to speak of how to format data. Using different commands and setting up data in an organized matter is vital and JSON makes this a relatively simple process for the developer. Local storage is a good way of storing data if the developer does not expect the user to access the website from a different device each time. Local storage is stored, well, locally within the browser itself. It thus can be edited and accessed through the inspect tool by any user. This leads to some security issues, but if all the developer wants is a simple way to store non-important data, local storage is one of the easiest to set up.
+    </p>
+    <h3>Tutorial</h3>
+    <p>In this tutorial we will go over how to build a very simple webpage that takes in user input, formats it into the JSON layout and submits it to local storage on the browser. This demo will go along with the assumption that knowledge of a simple HTML page is already learned as we will not go over this here. <br>
+        Key Concepts:<br>
+        Local Storage -&gt; Key-value store that persists on said browser for multiple sessions<br>
+        JSON -&gt; is the text format we will use for storing all types of data from arrays to booleans<br>
+        &lt;script&gt;<br>
+        &nbsp;&nbsp;const user = { name: &quot;Ada&quot;, skills: [&quot;JS&quot;, &quot;Security&quot;] };<br>
+        &nbsp;&nbsp;localStorage.setItem(&quot;user&quot;, JSON.stringify(user));<br>
+        (Code supplied by Chat GPT)<br>
+        This is a simple way of creating data in the JSON format. Const removes the ability to edit the strings. The data is stored with Ada being the key and the two values attached would be JS and Security. The next line sets the data into local storage and the stringify command removes the chance that the data is treated like anything other than a string. <br>
+        &nbsp;&nbsp;const raw = localStorage.getItem(&quot;user&quot;);<br>
+        &nbsp;&nbsp;const parsed = raw ? JSON.parse(raw) : null;<br>
+        (Code supplied by Chat GPT)<br>
+        localStorage.getItem(&ldquo;user&rdquo;) searches the local storage and returns whatever data is stored under that specification. In our case it would return Ada with her values under the name &ldquo;raw&rdquo;. The next line first verifies that &ldquo;raw&rdquo; actually holds data. If it does not it returns as null and no errors are thrown. In our case it does hold data and so would return the data in its normal JavaScript notation.<br>
+        if (parsed) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;document.body.insertAdjacentHTML(<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;beforeend&quot;,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`&lt;p&gt;&lt;b&gt;Name:&lt;/b&gt; ${parsed.name}&lt;/p&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;p&gt;&lt;b&gt;Skills:&lt;/b&gt; ${parsed.skills.join(&quot;, &quot;)}&lt;/p&gt;`<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;);<br>
+        &nbsp;&nbsp;}<br>
+        &lt;/script&gt;<br>
+        (Code supplied by Chat GPT)<br>
+        This next part will first make sure that parsed is not a null value. Because it is not null it begins to go through the if statement. The next two lines specify to insert the data into the HTML document and to insert it before the end. It inserts the data following the format supplied in the following two lines. In p tags the data is accessed using the ${} format. The script is then closed and the data is supplied to the HTML page.
+        </p>
+        <h3>Sources</h3>
+        <p>
+            “JSON - JavaScript | MDN.” Mozilla.org, 10 July 2025, developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON?.com. Accessed 17 Oct. 2025. 
+            This is a very useful website as it explains in detail the full structure of JSON and how to correctly write the syntax. It supplies the reader with a lot of source code that teaches them how they could write multiple data sets in JSON.
+            
+            “View and Edit Local Storage.” Chrome for Developers, 2019, developer.chrome.com/docs/devtools/storage/localstorage?.com. Accessed 17 Oct. 2025. 
+            This is a very simple site as it explains how to access and edit LocalStorage from the web page itself.
+            
+            “Web Storage API - Web APIs | MDN.” Mozilla.org, 22 Feb. 2025, developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API?.com. Accessed 17 Oct. 2025.
+            This site explains the difference between session storage and local storage and how local storage is actually implemented in the browser.
+            
+            “Window: Storage Event - Web APIs | MDN.” Mozilla.org, 2 May 2025, developer.mozilla.org/en-US/docs/Web/API/Window/storage_event?.com. Accessed 17 Oct. 2025. 
+            Another web page that explains how local storage is implemented and written
+            
+            “WSTG - V4.1 | OWASP Foundation.” Owasp.org, 2025, owasp.org/www-project-web-security-testing-guide/v41/4-Web_Application_Security_Testing/11-Client_Side_Testing/12-Testing_Browser_Storage?.com. Accessed 17 Oct. 2025.
+            Explains how websites use local storage and the importance of this. 
+            </p>
+</body>
+</html>
